@@ -1,0 +1,29 @@
+.top {
+    display: flex;
+    justify-content: end;
+}
+.hide {
+    display: none;
+}
+h1 {
+    padding: 0px;
+    margin: 0px;
+}
+.head {
+    display: flex;
+    justify-content: space-between;
+    padding: 0px;
+    margin: 0px;
+}
+.col {
+    display: flex;
+    flex-direction: column;
+}
+#key-found {
+    margin-right: 1rem;
+}
+.reconnect {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
