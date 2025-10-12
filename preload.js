@@ -1,15 +1,10 @@
-/**
- * The preload script runs before. It has access to web APIs
- * as well as Electron's renderer process modules
- */
-const { contextBridge, ipcRenderer } = require('electron')
+const { contextBridge } = require('electron');
 
-contextBridge.exposeInMainWorld('exposed', {
+// Optional: read from .env or hardcode your backend server URL
+const SERVER_URL = 'http://localhost:8081';
+const HTTP_URL = 'http://localhost:8081';
 
-  // expose a function in main (node) to renderer
-  getStuffFromMain: () => ipcRenderer.invoke('get-stuff-from-main'),
-
-  // send data back to main
-  sendStuffToMain: (data) => ipcRenderer.invoke('send-stuff-to-main', data)
-
-})
+contextBridge.exposeInMainWorld('env', {
+  SERVER_URL,
+  HTTP_URL,
+});

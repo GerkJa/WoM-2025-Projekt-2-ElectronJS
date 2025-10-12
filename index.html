@@ -2,53 +2,65 @@
 <html>
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+    <!-- ✅ Updated CSP for Electron + local backend -->
+    <meta 
+      http-equiv="Content-Security-Policy" 
+      content="
+        default-src 'self';
+        connect-src 'self' http://localhost:8081 ws://localhost:8081;
+        script-src 'self';
+        style-src 'self' 'unsafe-inline';
+      "
+    >
     <link rel="stylesheet" href="main.css">
     <title>Electron</title>
   </head>
- <body>
+  <body>
     <div class="head">
+      <div>
+        <h1>WebSocket Pastebin</h1>
+      </div>
+      <div class="top">
+        <div id="reconnect" class="hide">
+          <p id="key-found">connection found</p>
+          <button id="re-connect-btn">re-connect</button>
+        </div>
         <div>
-            <h1>WebSocket Pastebin</h1>
+          <p>status:</p>
+          <p id="status"></p>
         </div>
-        <div class="top">
-            <div id="reconnect" class="reconnect, hide">
-                <p id="key-found">connection found</p>
-            <button id="re-connect-btn">re-connect</button>
-            </div>
-            
-            <div>
-            <p>status:</p>
-            <p id="status"></p>
-        </div>
-        </div>
+      </div>
     </div>
-    <div class="top" >
-        <div id="secret">
-            <div>
-                <input type="password" placeholder="user-code" id="username">
-            </div>
-            <div>
-                <input type="password" placeholder="socket password" id="key">
-            <button id="send-secret-btn">send key</button>
-            </div>
-            <div>
-                <p id="key-error"></p>
-            </div>
+
+    <div class="top">
+      <div id="secret">
+        <div>
+          <input type="password" placeholder="user-code" id="username">
         </div>
-        <div class="hide" id="connectedUsers">
+        <div>
+          <input type="password" placeholder="socket password" id="key">
+          <button id="send-secret-btn">send key</button>
+        </div>
+        <div>
+          <p id="key-error"></p>
+        </div>
+      </div>
+
+      <div class="hide" id="connectedUsers">
         <button id="disconnect">Disconnect</button>
         <p>connected clients:</p>
         <p id="connected-clients"></p>
-        </div>
+      </div>
     </div>
+
     <div class="hide" id="pastebin">
-       <input id="in" type="text" placeholder="Write...">
-       <div id="output-area">
+      <input id="in" type="text" placeholder="Write...">
+      <div id="output-area">
         <p id="out"></p>
-       </div>
-        <p id="err" style="color: red;"></p>     
+      </div>
+      <p id="err" style="color: red;"></p>
     </div>
+
     <script src="renderer.js"></script>
-</body>
+  </body>
 </html>

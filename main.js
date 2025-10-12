@@ -8,7 +8,7 @@ function createWindow () {
     width: 800,
     height: 600,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js')
+      preload: path.join(__dirname, 'preload.js'),
     },
     autoHideMenuBar: false // true to hide, press Alt to show when hidden
   })
@@ -23,10 +23,7 @@ function createWindow () {
 
 // Called when Electron is ready to create browser windows.
 app.whenReady().then(() => {
-
-
   createWindow()
-
   // Check original template for MacOS stuff!
 })
 
@@ -39,5 +36,4 @@ app.on('window-all-closed', function () {
   app.quit()
   // Check original template for MacOS stuff!
 })
-
 
