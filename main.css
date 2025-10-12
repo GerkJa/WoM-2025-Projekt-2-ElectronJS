@@ -28,9 +28,9 @@ h1 {
     align-items: center;
 }
 #out {
-  white-space: pre-wrap;     /* Preserve newlines, wrap long lines */
-  word-wrap: break-word;     /* Break long words when needed */
-  overflow-wrap: break-word; /* Modern equivalent for word-wrap */
+  white-space: pre-wrap; 
+  word-wrap: break-word;    
+  overflow-wrap: break-word; 
 }
 #output-area {
   width: 80%;
