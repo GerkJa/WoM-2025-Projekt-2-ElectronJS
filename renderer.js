@@ -1,5 +1,6 @@
-const serverURL = window.env.SERVER_URL.replace('ws://', '//');  // for fetch (http)
-const wsServer = window.env.SERVER_URL;
+//Notes and comments in Web-version
+const serverURL = window.env.SERVER_URL;
+const wsServer = window.env.WS_URL;
 const keyArea = document.getElementById("secret");
 const pasteBin = document.getElementById("pastebin");
 const connectionStatusEl = document.getElementById("status");
@@ -10,7 +11,8 @@ const reconnectArea = document.getElementById("reconnect");
 const reconnectBtn = document.getElementById("re-connect-btn");
 const connectedClients = document.getElementById("connected-clients");
 let socket;
-
+console.log(wsServer)
+console.log(serverURL)
 secretBtn.addEventListener('click', async () => {
   let key = document.getElementById("key").value;
   let username = document.getElementById("username").value;
@@ -34,7 +36,7 @@ secretBtn.addEventListener('click', async () => {
 });
 
 async function createConnection(secret, username) {
-  const res = await fetch(`${window.env.HTTP_URL}/create-connection?token=${secret}&user=${username}`);
+  const res = await fetch(`${serverURL}/create-connection?token=${secret}&user=${username}`);
   const data = await res.json();
   if (!data.valid) {
     console.log(data.error);
@@ -44,7 +46,7 @@ async function createConnection(secret, username) {
 }
 
 async function verifyToken(token) {
-  const res = await fetch(`${window.env.HTTP_URL}/verify-token?token=${token}`);
+  const res = await fetch(`${serverURL}/verify-token?token=${token}`);
   const data = await res.json();
   if (!data.valid) {
     console.log('Token invalid:', data.error);

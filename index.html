@@ -4,14 +4,13 @@
     <meta charset="UTF-8">
     <!-- ✅ Updated CSP for Electron + local backend -->
     <meta 
-      http-equiv="Content-Security-Policy" 
-      content="
-        default-src 'self';
-        connect-src 'self' http://localhost:8081 ws://localhost:8081;
-        script-src 'self';
-        style-src 'self' 'unsafe-inline';
-      "
-    >
+  http-equiv="Content-Security-Policy" 
+  content="
+    default-src 'self';
+    connect-src 'self' https://wom-2025-projekt-2-backend.onrender.com wss://wom-2025-projekt-2-backend.onrender.com;
+    script-src 'self';
+    style-src 'self' 'unsafe-inline';
+  ">
     <link rel="stylesheet" href="main.css">
     <title>Electron</title>
   </head>

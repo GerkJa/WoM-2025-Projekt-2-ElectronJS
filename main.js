@@ -24,16 +24,11 @@ function createWindow () {
 // Called when Electron is ready to create browser windows.
 app.whenReady().then(() => {
   createWindow()
-  // Check original template for MacOS stuff!
 })
 
-// Example functions for communication between main and renderer (backend/frontend)
-ipcMain.handle('get-stuff-from-main', () => 'Stuff from main!')
-ipcMain.handle('send-stuff-to-main', async (event, data) => console.log(data))
 
 
 app.on('window-all-closed', function () {
   app.quit()
-  // Check original template for MacOS stuff!
 })
 
